@@ -1,0 +1,13 @@
+services:
+  server:
+    build:
+      ./server
+    ports:
+      - "5000:5000"
+      - "5678:5678"
+    volumes:
+      - .:/lib3d
+    working_dir:
+      /lib3d
+    command:
+      "python -B -m debugpy --listen 0.0.0.0:5678 -m server"
