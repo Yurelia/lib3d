@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Models</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+    <script src="{{ url_for('static', filename='home.js') }}"></script>
+</head>
+<body onload="initq()">
+    <div id="top-bar">
+        <button class="current">Gallery</button>
+        <button onclick="location.href=`{{ url_for('p_upload') }}`">Upload</button>
+    </div>
+    <h1>&nbsp;&nbsp;&nbsp;&nbsp;Welcome to the 3D Model Library.</h1>
+
+    <div class="search-area">
+        <input id="search-bar" placeholder="Search model by name..."/>
+
+        <div id="key-area">
+            <!-- Custom Dropdown -->
+            <div id="key-msg" onclick="toggleKeywords()">Select Labels</div>
+            <div id="key-options"></div>
+        </div>
+        <button onclick="searchAll()">Search</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th id="id">ModelID</th>
+                <th id="name">Name</th>
+                <th id="desc">Description</th>
+                <th id="creator">Creator</th>
+                <th id="license">License</th>
+                <th id="action">Action</th>
+            </tr>
+        </thead>
+        <tbody id="ttbody">
+        </tbody>
+    </table>
+
+</body>
+</html>

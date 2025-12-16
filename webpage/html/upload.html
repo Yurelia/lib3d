@@ -1,24 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Upload</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='upload.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='upload.css') }}">
+    <script src="{{ url_for('static', filename='upload.js') }}"></script>
 <body>
-
-    <div class="button-container">
-        <a href="{{ url_for('hdlr_p_models') }}"><button>Models</button></a>
-        <button class="highlighted">Upload</button>
-        <button>Modify</button>
+    <div id="top-bar">
+        <button onclick="location.href=`{{ url_for('p_home') }}`">Gallery</button>
+        <button class="current">Upload</button>
     </div>
-
-    <form action="/upload" method="POST" enctype="multipart/form-data">
-        <label for="file">Choose a file to upload:</label>
-        <input type="file" id="file" name="file" required>
-        <br><br>
-        <button type="submit">Upload</button>
-    </form>
-
+    <h3>Upload a 3D model to the library</h3>
+    <table>
+        <tr>
+            <td><label for="name">Name</label></td>
+            <td><input id="name" placeholder="Name of the model"></td>
+        </tr>
+        <tr>
+            <td><label for="desc">Description</label></td>
+            <td><input id="desc" placeholder="A brief description of the model"></td>
+        </tr>
+        <tr>
+            <td><label for="keywords">Keywords</label></td>
+            <td><div>
+                <input id="keywords" placeholder="Selected 0" onclick="toggleKeywords()">
+                <div id="key-options"></div>
+                <button id="key-add" onclick="addKeywords()">Add</button>
+            </div></td>
+        </tr>
+        <tr>
+            <td><label for="creator">Creator</label></td>
+            <td><input id="creator" placeholder="Creator of the model"></td>
+        </tr>
+        <tr>
+            <td><label for="license">License</label></td>
+            <td><input id="license" placeholder="License applied to the file"></td>
+        </tr>
+        <tr>
+            <td><label for="file">Model File</label></td>
+            <td><input id="file" type="file"></td>
+        </tr>
+    </table>
+    <div id="upload-msg">&nbsp;</div>
+    <button id="upload-submit" onclick="uploadModel()">Upload</button>
 </body>
 </html>

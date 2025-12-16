@@ -1,11 +1,6 @@
-from .data import data_init
-from .hdlr import hdlr_init
-
-from .data  import data_change
+from .data import init_data
+from .hdlr import init_hdlr
 
 
-
-data_init()
-#data_change()
-
-hdlr_init()
+init_data()
+init_hdlr()

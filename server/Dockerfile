@@ -1,5 +1,5 @@
 FROM python:3.13-slim
 
-RUN pip install --no-cache-dir debugpy duckdb flask
+RUN pip install --no-cache-dir debugpy duckdb flask jsonschema
 
 
